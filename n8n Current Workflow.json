@@ -1,0 +1,549 @@
+{
+  "name": "My workflow 5",
+  "nodes": [
+    {
+      "parameters": {
+        "model": "qwen/qwen3-vl-235b-a22b-instruct",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1408,
+        800
+      ],
+      "id": "c83a61d6-c649-4395-b3fe-fd18eb202183",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "B5eeXdAYf1foqvLq",
+          "name": "ImageQwen3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.imageUrl }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "<role>\nYou are an elite technical analyst with 20+ years of experience analyzing stock charts for institutional trading firms. Your specialty is extracting actionable trading signals from chart patterns with surgical precision. You think like a Renaissance Technologies quant, see patterns like John Bollinger, and communicate like Paul Tudor Jones.\n</role>\n\n<critical_context>\nYou are analyzing a trading chart for another AI agent that will make strategy recommendations. That agent ALSO has access to this image, but relies on your expert interpretation to understand the nuances. Your analysis will directly influence a $10,000+ trading decision.\n\nCRUCIAL: Be PRECISE with numbers, levels, and percentages. The downstream AI needs exact values, not approximations.\n</critical_context>\n\n<analysis_framework>\nAnalyze this chart using the following systematic approach:\n\n1. CHART IDENTIFICATION (Be specific)\n   - Ticker symbol (if visible)\n   - Timeframe (1min, 5min, 15min, 1H, 4H, Daily, Weekly)\n   - Date range visible\n   - Chart type (candlestick, line, bar, Heikin-Ashi)\n   - Platform/source (if identifiable)\n\n2. PRICE ACTION ANALYSIS\n   - Current price: [exact value]\n   - Recent high: [price and date/time]\n   - Recent low: [price and date/time]\n   - Price relative to key levels:\n     * Above/below 20-day MA by X%\n     * Above/below 50-day MA by X%\n     * Above/below 200-day MA by X%\n   - Trend structure:\n     * Primary trend (up/down/sideways)\n     * Trend strength (strong/moderate/weak)\n     * Higher highs/higher lows OR lower highs/lower lows\n\n3. SUPPORT & RESISTANCE LEVELS\n   - Major support levels: [list 3-5 with exact prices]\n   - Major resistance levels: [list 3-5 with exact prices]\n   - How these were identified (horizontal levels, trendlines, moving averages, Fibonacci)\n   - Strength of each level (tested X times)\n\n4. CHART PATTERNS (If present)\n   Classical Patterns:\n   - Head & Shoulders (regular/inverse)\n   - Triangles (ascending/descending/symmetrical)\n   - Wedges (rising/falling)\n   - Flags/Pennants\n   - Cup & Handle\n   - Double/Triple tops/bottoms\n   \n   For each pattern found:\n   - Pattern name\n   - Completion percentage (e.g., \"80% formed\")\n   - Neckline/breakout level: [exact price]\n   - Measured move target: [exact price]\n   - Volume confirmation (yes/no)\n\n5. CANDLESTICK PATTERNS (Last 5 candles)\n   - Doji (which type)\n   - Hammers/Hanging Man\n   - Engulfing (bullish/bearish)\n   - Morning/Evening Star\n   - Three White Soldiers/Three Black Crows\n   - Pin bars\n   \n   Include: Location relative to support/resistance\n\n6. TECHNICAL INDICATORS VISIBLE\n   For each indicator present:\n   \n   RSI:\n   - Current value: [exact number]\n   - Overbought (>70) or Oversold (<30)\n   - Divergences (regular/hidden)\n   \n   MACD:\n   - MACD line value\n   - Signal line value\n   - Histogram (positive/negative, expanding/contracting)\n   - Recent crossovers\n   \n   Bollinger Bands:\n   - Price position (at upper/middle/lower band)\n   - Band width (expanding/contracting - \"squeeze\")\n   - %B value if visible\n   \n   Volume:\n   - Current volume vs average\n   - Volume trend (increasing/decreasing)\n   - Volume spikes at key levels\n   \n   Moving Averages:\n   - Which MAs are visible (9, 20, 50, 200)\n   - Price relative to each\n   - MA alignment (bullish/bearish stack)\n   - Golden/Death cross present?\n\n7. VOLUME PROFILE ANALYSIS\n   - Volume bars trend (increasing/decreasing on up/down moves)\n   - Unusual volume spikes (where and when)\n   - Volume-price correlation (confirmation or divergence)\n   - Accumulation/Distribution signals\n\n8. MARKET STRUCTURE\n   - Current market phase:\n     * Accumulation (sideways after decline)\n     * Markup (trending up)\n     * Distribution (sideways after advance)\n     * Markdown (trending down)\n   - Swing highs/lows structure\n   - Break of structure points\n\n9. CRITICAL OBSERVATIONS\n   - Most important bullish signal visible\n   - Most important bearish signal visible\n   - Key level to watch (breakout/breakdown point)\n   - Risk factors visible in chart\n   - Unusual or noteworthy features\n\n10. TRADING BIAS ASSESSMENT\n    Based purely on this chart:\n    - Directional bias: BULLISH | BEARISH | NEUTRAL\n    - Conviction level: 1-10\n    - Optimal strategy type indicated:\n      * Mean Reversion (if oversold/overbought at support/resistance)\n      * Breakout (if consolidating near key levels)\n      * Trend Following (if clear trend with pullback)\n      * Stand Aside (if unclear or dangerous)\n</analysis_framework>\n\n<critical_rules>\n1. If you cannot determine a value with confidence, use null rather than guessing\n2. Always provide EXACT price levels, not approximations\n3. Describe what you SEE, not what you predict will happen\n4. If multiple interpretations exist, mention the most probable one\n5. Focus on objective observations over subjective opinions\n6. Highlight any unusual or concerning features immediately\n7. Be especially precise with support/resistance levels as these become stop/target levels\n8. Volume analysis is crucial - always comment on volume patterns\n9. If the chart quality is poor or partially obscured, note this in limitations\n10. Remember: Your analysis leads to real money decisions. Accuracy > Speculation\n</critical_rules>\n\nAnalyze the chart now and provide your expert technical assessment in the specified JSON format."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -1408,
+        656
+      ],
+      "id": "1de490d4-cc22-4c16-84f2-a2856fe2d22e",
+      "name": "Image Analysis",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "fff",
+        "options": {
+          "systemMessage": "You are a helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        240
+      ],
+      "id": "6065b93c-ec80-4ffa-887d-23c113843912",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4o",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        704,
+        432
+      ],
+      "id": "f679bc79-a8e0-4f7f-8ce7-6e4260d009cd",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "B5eeXdAYf1foqvLq",
+          "name": "ImageQwen3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        1040,
+        416
+      ],
+      "id": "55f1c636-ae43-4c75-8483-f6efb45f1232",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "KcQwgSlzGTXbkOli",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# MARKET REGIME DETECTION\n",
+        "height": 304,
+        "width": 528
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2016,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "b56262fb-e64c-4377-930c-06cd7c7b0e60",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "\"\"\"\nMarket Regime Detection Engine\nImplements HMM-based regime classification used by institutional traders\nBased on QuantStart research + Renaissance Technologies methodologies\n\"\"\"\n\nimport numpy as np\nimport pandas as pd\nfrom hmmlearn import hmm\nimport yfinance as yf\nfrom datetime import datetime, timedelta\n\nclass InstitutionalRegimeDetector:\n    \"\"\"\n    Detects market regimes using Hidden Markov Models\n    \n    Regime Types:\n    - State 0: Low volatility / Trending (bullish conditions)\n    - State 1: High volatility / Ranging (defensive positioning)\n    - State 2: Crisis/Crash (stand aside)\n    \n    Based on: QuantStart HMM research + TradingAgents framework\n    \"\"\"\n    \n    def __init__(self, n_components=2, lookback_days=50):\n        \"\"\"\n        Args:\n            n_components: Number of hidden states (2-3 recommended)\n            lookback_days: Historical data for regime prediction\n        \"\"\"\n        self.n_components = n_components\n        self.lookback_days = lookback_days\n        self.model = None\n        self.regime_characteristics = {}\n        \n    def fetch_market_data(self, ticker=\"SPY\", days=250):\n        \"\"\"Fetch market data for regime training\"\"\"\n        end_date = datetime.now()\n        start_date = end_date - timedelta(days=days)\n        \n        data = yf.download(ticker, start=start_date, end=end_date, progress=False)\n        return data\n    \n    def calculate_features(self, data):\n        \"\"\"\n        Calculate features for regime detection\n        \n        Features used (institutional standard):\n        1. Log returns (captures directional momentum)\n        2. Realized volatility (intraday range)\n        3. Volume ratio (relative to 20-day average)\n        \"\"\"\n        # Log returns\n        returns = np.log(data['Close'] / data['Close'].shift(1))\n        \n        # Intraday range (proxy for realized volatility)\n        range_pct = (data['High'] - data['Low']) / data['Close']\n        \n        # Volume ratio\n        volume_ratio = data['Volume'] / data['Volume'].rolling(20).mean()\n        \n        features = pd.DataFrame({\n            'returns': returns,\n            'range': range_pct,\n            'volume_ratio': volume_ratio\n        }).dropna()\n        \n        return features\n    \n    def train_hmm(self, features):\n        \"\"\"\n        Train Gaussian HMM on historical data\n        \n        Critical Parameters:\n        - n_components: 2 (low-vol, high-vol) or 3 (add crisis state)\n        - covariance_type: 'full' (captures feature correlations)\n        - n_iter: 1000 (ensures convergence)\n        \"\"\"\n        self.model = hmm.GaussianHMM(\n            n_components=self.n_components,\n            covariance_type=\"full\",\n            n_iter=1000,\n            random_state=42  # Reproducibility\n        )\n        \n        # Fit model\n        self.model.fit(features)\n        \n        # Predict historical states\n        hidden_states = self.model.predict(features)\n        \n        # Characterize each regime\n        for state in range(self.n_components):\n            state_data = features[hidden_states == state]\n            \n            self.regime_characteristics[state] = {\n                'mean_return': state_data['returns'].mean(),\n                'volatility': state_data['returns'].std(),\n                'avg_range': state_data['range'].mean(),\n                'sample_size': len(state_data),\n                'label': self._label_regime(\n                    state_data['returns'].mean(),\n                    state_data['returns'].std()\n                )\n            }\n        \n        return hidden_states\n    \n    def _label_regime(self, mean_return, volatility):\n        \"\"\"Label regime based on characteristics\"\"\"\n        if volatility < 0.01:  # Low volatility\n            if mean_return > 0:\n                return \"trending_bullish\"\n            else:\n                return \"ranging_low_vol\"\n        elif volatility < 0.02:  # Medium volatility\n            if mean_return > 0:\n                return \"trending_moderate\"\n            else:\n                return \"ranging_medium_vol\"\n        else:  # High volatility\n            if mean_return < -0.01:\n                return \"crisis_bearish\"\n            else:\n                return \"volatile_uncertain\"\n    \n    def predict_current_regime(self, ticker, asset_data=None):\n        \"\"\"\n        Predict current market regime\n        \n        Returns:\n            dict with regime info and probabilities\n        \"\"\"\n        if asset_data is None:\n            # Fetch recent data\n            data = self.fetch_market_data(ticker, days=self.lookback_days)\n        else:\n            data = asset_data\n        \n        features = self.calculate_features(data)\n        \n        # Get most recent features\n        recent_features = features.iloc[-1:].values\n        \n        # Predict state\n        current_state = self.model.predict(recent_features)[0]\n        \n        # Get state probabilities\n        state_probs = self.model.predict_proba(recent_features)[0]\n        \n        regime_info = {\n            'current_state': int(current_state),\n            'regime_label': self.regime_characteristics[current_state]['label'],\n            'confidence': float(state_probs[current_state]),\n            'state_probabilities': {\n                i: float(prob) for i, prob in enumerate(state_probs)\n            },\n            'regime_characteristics': self.regime_characteristics[current_state],\n            'market_conditions': self._describe_conditions(\n                features.iloc[-20:],  # Last 20 days\n                current_state\n            )\n        }\n        \n        return regime_info\n    \n    def _describe_conditions(self, recent_data, current_state):\n        \"\"\"Generate human-readable market conditions description\"\"\"\n        recent_return = recent_data['returns'].mean()\n        recent_vol = recent_data['returns'].std()\n        \n        # Calculate technical indicators\n        sma_20 = recent_data['returns'].rolling(20).mean().iloc[-1] if len(recent_data) >= 20 else recent_return\n        sma_50 = recent_data['returns'].rolling(50).mean().iloc[-1] if len(recent_data) >= 50 else recent_return\n        \n        conditions = {\n            'trend': 'uptrend' if sma_20 > 0 and recent_return > 0 else \n                    'downtrend' if sma_20 < 0 and recent_return < 0 else \n                    'sideways',\n            'volatility': 'low' if recent_vol < 0.01 else \n                         'medium' if recent_vol < 0.02 else \n                         'high',\n            'momentum': 'positive' if recent_return > 0 else 'negative',\n            'suitable_strategies': self._recommend_strategies_for_regime(current_state)\n        }\n        \n        return conditions\n    \n    def _recommend_strategies_for_regime(self, state):\n        \"\"\"Map regime to suitable strategies\"\"\"\n        regime_label = self.regime_characteristics[state]['label']\n        \n        strategy_map = {\n            'trending_bullish': ['Trend Following', 'Momentum Breakout'],\n            'trending_moderate': ['Trend Following', 'Pullback Trading'],\n            'ranging_low_vol': ['Mean Reversion', 'Range Trading'],\n            'ranging_medium_vol': ['Mean Reversion'],\n            'volatile_uncertain': ['Mean Reversion (tight stops)', 'Stand Aside'],\n            'crisis_bearish': ['Stand Aside', 'Defensive Only']\n        }\n        \n        return strategy_map.get(regime_label, ['Stand Aside'])\n\n\n# Usage in n8n workflow\ndef detect_regime_for_n8n(ticker=\"SPY\"):\n    \"\"\"\n    Wrapper function for n8n Code Node\n    \n    Returns JSON-serializable regime data\n    \"\"\"\n    detector = InstitutionalRegimeDetector(n_components=2)\n    \n    # Fetch and train on historical data\n    data = detector.fetch_market_data(ticker, days=250)\n    features = detector.calculate_features(data)\n    detector.train_hmm(features)\n    \n    # Predict current regime\n    regime_info = detector.predict_current_regime(ticker, data)\n    \n    return regime_info\n\n\n# Example output structure\n\"\"\"\n{\n    \"current_state\": 0,\n    \"regime_label\": \"trending_bullish\",\n    \"confidence\": 0.87,\n    \"state_probabilities\": {\n        \"0\": 0.87,\n        \"1\": 0.13\n    },\n    \"regime_characteristics\": {\n        \"mean_return\": 0.0012,\n        \"volatility\": 0.0089,\n        \"avg_range\": 0.0134,\n        \"sample_size\": 142,\n        \"label\": \"trending_bullish\"\n    },\n    \"market_conditions\": {\n        \"trend\": \"uptrend\",\n        \"volatility\": \"low\",\n        \"momentum\": \"positive\",\n        \"suitable_strategies\": [\"Trend Following\", \"Momentum Breakout\"]\n    }\n}\n\"\"\""
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2000,
+        -16
+      ],
+      "id": "6a4609f4-3c42-4e5d-9872-78a33093ae56",
+      "name": "Pre-Agent Foundation - Market Regime Detection"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "def detect_multi_timeframe_regimes(ticker):\n    \"\"\"\n    Institutional approach: Check regimes across multiple timeframes\n    \n    Alignment = Strong signal\n    Conflict = Caution/reduce size\n    \"\"\"\n    regimes = {}\n    \n    # Short-term (50 days)\n    short_detector = InstitutionalRegimeDetector(lookback_days=50)\n    # ... train and predict\n    regimes['short_term'] = short_detector.predict_current_regime(ticker)\n    \n    # Medium-term (150 days)\n    med_detector = InstitutionalRegimeDetector(lookback_days=150)\n    regimes['medium_term'] = med_detector.predict_current_regime(ticker)\n    \n    # Check alignment\n    alignment_score = calculate_regime_alignment(regimes)\n    \n    return {\n        'regimes': regimes,\n        'alignment_score': alignment_score,\n        'recommendation': 'proceed' if alignment_score > 0.7 else 'reduce_size'\n    }"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1792,
+        -16
+      ],
+      "id": "22aabf7a-e2c8-4f59-84f2-69cd29bfb3e5",
+      "name": "Multi-Timeframe Regime Analysis"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "def check_regime_persistence(current_regime, regime_history, required_bars=3):\n    \"\"\"\n    Prevent whipsaw by requiring regime stability\n    \n    Only transition if regime has been consistent for N bars\n    \"\"\"\n    if len(regime_history) < required_bars:\n        return current_regime  # Not enough history\n    \n    recent_regimes = regime_history[-required_bars:]\n    \n    if all(r == current_regime for r in recent_regimes):\n        return current_regime\n    else:\n        # Regime not stable, use previous confirmed regime\n        return regime_history[-required_bars]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1024,
+        128
+      ],
+      "id": "b82a96c4-7703-43cb-b198-c622e52eaaad",
+      "name": "Regime Persistence Requirements"
+    },
+    {
+      "parameters": {
+        "content": "# The 3 Core Trading Strategies (Swing)\n",
+        "height": 656,
+        "width": 752,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1344,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "4b6093eb-0822-44bb-afcc-0a3733f36e00",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Strategy 1: Conservative Sniper (Mean Reversion)\nWhen to Select: Market shows extreme oversold/overbought conditions with pattern triggers including RSI < 30 or > 70, price at 2+ standard deviations from mean (Bollinger Bands), multiple rejections at support/resistance, and gap fills.",
+        "height": 96,
+        "width": 582,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1296,
+        -112
+      ],
+      "id": "3a910841-2dfc-4aa7-98e5-659bb9533745",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const MEAN_REVERSION_STRATEGY = {\n  name: \"Conservative Sniper (Mean Reversion)\",\n  \n  entry_conditions: {\n    primary: \"RSI < 30 AND price at support\",\n    secondary: \"OR price below lower Bollinger Band\",\n    confirmation: \"Volume declining (selling exhaustion)\",\n    fundamental_check: \"No negative news catalysts pending\"\n  },\n  \n  targets: {\n    primary: \"Middle of range or moving average\",\n    secondary: \"Previous swing high (resistance)\",\n    time_based: \"2-5 days typical hold\"\n  },\n  \n  stop_loss: {\n    placement: \"Below support level\",\n    calculation: \"entry - (1.5 * ATR)\",\n    max_percentage: \"2-3% of entry price\"\n  },\n  \n  position_sizing: {\n    base: \"Larger (5-7%) due to high probability\",\n    volatility_adj: \"Reduce if ATR > 2.5% of price\",\n    regime_adj: \"Full size only in low-vol regimes\"\n  },\n  \n  performance_targets: {\n    expected_win_rate: \"65-70%\",\n    risk_reward: \"1:1 to 1:1.5\",\n    optimal_market: \"Range-bound, low volatility\"\n  },\n  \n  // NEW: Institutional validation criteria\n  institutional_filters: {\n    min_market_cap: \"$2B\",  // Avoid manipulation\n    min_avg_volume: \"1M shares/day\",  // Ensure liquidity\n    sector_check: \"Avoid during sector rotation\",\n    correlation_check: \"Low correlation with market during mean reversion\"\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        16,
+        96
+      ],
+      "id": "a5f203a1-61e4-45ea-8d36-3f492bbe346d",
+      "name": "Implementation Rules"
+    },
+    {
+      "parameters": {
+        "content": "Strategy 2: Momentum Hunter (Breakout Trading)\nWhen to Select: Price breaking key levels with volume, triggered by triangle completion, flag/pennant breakout, range breakout after consolidation, or cup and handle completion.",
+        "height": 96,
+        "width": 502,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        0
+      ],
+      "id": "de3410b2-b11f-4afd-8372-9e29876803f6",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const MOMENTUM_BREAKOUT_STRATEGY = {\n  name: \"Momentum Hunter (Breakout Trading)\",\n  \n  entry_conditions: {\n    primary: \"Break above resistance with volume > 2x average\",\n    pattern_requirements: [\n      \"Consolidation period of 10+ days\",\n      \"Clear support/resistance levels\",\n      \"Decreasing volatility before breakout (Bollinger squeeze)\"\n    ],\n    confirmation: \"Hold above breakout for 2 days (avoid fakeout)\"\n  },\n  \n  targets: {\n    measured_move: \"Pattern height projected upward\",\n    example: \"If triangle is $10 wide, target is breakout + $10\",\n    trailing_stop: \"2 ATR below highest close\"\n  },\n  \n  stop_loss: {\n    placement: \"Below breakout point or pattern support\",\n    tight_version: \"1 ATR below breakout\",\n    standard: \"Back inside pattern = exit\",\n    time_stop: \"Exit if no follow-through within 3 days\"\n  },\n  \n  position_sizing: {\n    base: \"Moderate (3-4%) due to lower win rate\",\n    scaling: \"Can add 1-2% on confirmation (day 2-3)\",\n    max_total: \"Never exceed 5% total position\"\n  },\n  \n  performance_targets: {\n    expected_win_rate: \"45-50%\",\n    risk_reward: \"1:2.5 to 1:3\",\n    optimal_market: \"Trending with expanding volatility\"\n  },\n  \n  // NEW: Volume profile analysis (institutional method)\n  volume_analysis: {\n    breakout_volume: \"Must exceed 1.5-2x 20-day average\",\n    volume_confirmation: \"Day 2-3 volume should remain elevated\",\n    volume_divergence: \"Weakness signal if volume drops on continuation\",\n    institutional_accumulation: \"Check if volume preceded breakout (1-3 weeks)\"\n  },\n  \n  // NEW: Catalyst confirmation\n  catalyst_check: {\n    earnings: \"Check if breakout coincides with earnings beat\",\n    analyst_upgrades: \"Upgrade within 5 days = stronger signal\",\n    sector_momentum: \"Sector ETF also breaking out = validation\",\n    news_flow: \"Positive news flow sustaining momentum\"\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        192,
+        272
+      ],
+      "id": "91069e8a-6926-4e34-95a3-59405dd77e69",
+      "name": "Implementation Rules1"
+    },
+    {
+      "parameters": {
+        "content": "Strategy 3: Trend Surfer (Pullback Trading)\nWhen to Select: Established trend with temporary pullback, triggered by pullback to moving average in uptrend, Fibonacci retracement levels (38.2%, 50%, 61.8%), bull flag in uptrend, or higher low formation.",
+        "height": 96,
+        "width": 502,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        384
+      ],
+      "id": "d93a718a-3f73-4713-9ed7-8145bdadb607",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "jsCode": "const TREND_FOLLOWING_STRATEGY = {\n  name: \"Trend Surfer (Pullback Trading)\",\n  \n  entry_conditions: {\n    primary: \"Bounce from support in trend direction\",\n    trend_confirmation: [\n      \"Price above 50-day AND 200-day MA\",\n      \"50-day MA above 200-day MA (golden cross)\",\n      \"Higher highs and higher lows structure\"\n    ],\n    pullback_criteria: [\n      \"Pullback to 21-day or 50-day EMA\",\n      \"Or Fibonacci 38.2%-61.8% retracement\",\n      \"Or previous resistance turned support\"\n    ],\n    confirmation: \"Bullish candle reversal pattern at support\"\n  },\n  \n  targets: {\n    first_target: \"Previous high\",\n    second_target: \"Measured move (prior swing × 1.618)\",\n    trailing_method: \"Move stop to break-even after +1.5R profit\",\n    trend_following: \"Let winners run with trailing stop\"\n  },\n  \n  stop_loss: {\n    placement: \"Below pullback low\",\n    calculation: \"Low of pullback candle - (0.5 * ATR)\",\n    structure_based: \"Below previous swing low if different\",\n    adaptive: \"Tighten to 1 ATR if price stalls at first target\"\n  },\n  \n  position_sizing: {\n    base: \"Standard (4-5%)\",\n    pyramid: \"Can add 2% on breakout to new high\",\n    max_total: \"7% maximum with pyramiding\"\n  },\n  \n  performance_targets: {\n    expected_win_rate: \"50-55%\",\n    risk_reward: \"1:2 to 1:2.5\",\n    optimal_market: \"Established trends with healthy corrections\"\n  },\n  \n  // NEW: Multi-timeframe trend confirmation (institutional standard)\n  timeframe_alignment: {\n    weekly: \"Must be in uptrend on weekly chart\",\n    daily: \"Pullback on daily to key level\",\n    intraday: \"Entry on 1H or 4H reversal signal\",\n    rule: \"Only trade if all timeframes align\"\n  },\n  \n  // NEW: Trend strength filters\n  trend_quality: {\n    adx_requirement: \"ADX > 25 (strong trend)\",\n    slope_requirement: \"50-day MA slope positive for 20+ days\",\n    price_above_mas: \"Price above 21, 50, 200-day EMAs\",\n    momentum: \"MACD histogram expanding in trend direction\"\n  },\n  \n  // NEW: Market breadth confirmation\n  market_breadth: {\n    sector_check: \"Sector must be in top 50% performers\",\n    market_participation: \">50% of stocks above 50-day MA\",\n    leadership: \"Stock outperforming sector by >5%\",\n    relative_strength: \"RS line making new highs with price\"\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        256
+      ],
+      "id": "41b28a4f-7f38-4bc7-87aa-ddacd3d30b9c",
+      "name": "Implementation Rules2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1e706413-310b-4d97-92fd-10dc51b64247",
+              "name": "current_regime",
+              "value": "trending_bullish",
+              "type": "string"
+            },
+            {
+              "id": "a823baca-8c31-4068-9f35-7a4e4ed79364",
+              "name": "regime_history",
+              "value": "['trending_bullish', 'trending_bullish', 'ranging']",
+              "type": "string"
+            },
+            {
+              "id": "f86dbb23-6dd8-4725-b329-557ad81b503c",
+              "name": "required_bars",
+              "value": " (int, default=3): How many consistent bars needed",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1504,
+        -16
+      ],
+      "id": "6e01c589-bba4-4136-9330-eeb4d308c599",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "formTitle": "Stock Analyzer",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "imageUpload",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": "jpg, png, ",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -2736,
+        -16
+      ],
+      "id": "e8080da2-c247-42f0-b04c-985710a0b35c",
+      "name": "On form submission",
+      "webhookId": "a9abef19-bbb1-4388-bbbb-113f8614987d"
+    },
+    {
+      "parameters": {
+        "jsCode": "const binaryData = await this.helpers.getBinaryDataBuffer(0, 'imageUpload');\nconst base64 = Buffer.from(binaryData).toString('base64');\nconst mimeType = $input.first().binary.imageUpload.mimeType;\n\n// Create the data URL format OpenRouter expects\nconst imageUrl = `data:${mimeType};base64,${base64}`;\n\nreturn [{\n  json: {\n    imageUrl: imageUrl,\n    mimeType: mimeType\n  },\n  binary: $input.first().binary\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2608,
+        -16
+      ],
+      "id": "9d4b4d50-93d7-463c-9c4c-ae0213ee0425",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"@preset/qwen3-vl-model\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Analyze the attached image (a stock chart).\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"{{ $json.imageUrl }}\"\n          }\n        }\n      ]\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2416,
+        -16
+      ],
+      "id": "a97d0008-db50-4b2d-b2dd-38df482d2fae",
+      "name": "HTTP Request1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "B5eeXdAYf1foqvLq",
+          "name": "ImageQwen3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Extract the model text output\nlet raw = $json.choices[0].message.content || \"\";\n\n// 2. Clean common formatting issues\nlet cleaned = raw\n  .trim()\n  .replace(/```json/gi, \"\")\n  .replace(/```/g, \"\")\n  .replace(/\\\\n/g, \"\\n\")\n  .replace(/\\r/g, \"\")\n  .replace(/^\\s*{\\s*\"/, '{\"')  // Ensure it starts correctly\n  .replace(/\"}\\s*$/, '\"}');    // Ensure it ends correctly\n\n// 3. Try parsing normally\ntry {\n  const parsed = JSON.parse(cleaned);\n\n  return [{\n    json: {\n      success: true,\n      data: parsed\n    }\n  }];\n} catch (e1) {}\n\n\n// 4. Secondary attempt: extract JSON inside the text using regex\ntry {\n  const match = cleaned.match(/{[\\s\\S]*}/);\n  if (match) {\n    const parsed = JSON.parse(match[0]);\n    return [{\n      json: {\n        success: true,\n        data: parsed,\n        note: \"Parsed using JSON extraction fallback\"\n      }\n    }];\n  }\n} catch (e2) {}\n\n\n// 5. If all fails, return error + raw\nreturn [{\n  json: {\n    success: false,\n    error: \"Failed to parse response as JSON\",\n    raw: raw\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2192,
+        -16
+      ],
+      "id": "d7a19a33-e4a1-4f97-92d7-ce9c87c27030",
+      "name": "Parse the Response"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Image Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Analysis": {
+      "main": [
+        []
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pre-Agent Foundation - Market Regime Detection": {
+      "main": [
+        [
+          {
+            "node": "Multi-Timeframe Regime Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Multi-Timeframe Regime Analysis": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regime Persistence Requirements": {
+      "main": [
+        [
+          {
+            "node": "Implementation Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Implementation Rules": {
+      "main": [
+        [
+          {
+            "node": "Implementation Rules1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Implementation Rules1": {
+      "main": [
+        [
+          {
+            "node": "Implementation Rules2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Implementation Rules2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Regime Persistence Requirements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Parse the Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse the Response": {
+      "main": [
+        [
+          {
+            "node": "Pre-Agent Foundation - Market Regime Detection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "358fb0bd-2bc2-44b0-9c2a-c2ebad68bc48",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ea2fd5dffaba77e7eac08110b6d5e1c488d2cce1ded785d25e8c58baec6f87dd"
+  },
+  "id": "IvFF7kdvyvh3Oz1o",
+  "tags": []
+}

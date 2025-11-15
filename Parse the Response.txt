@@ -1,0 +1,50 @@
+// 1. Extract the model text output
+let raw = $json.choices[0].message.content || "";
+
+// 2. Clean common formatting issues
+let cleaned = raw
+  .trim()
+  .replace(/```json/gi, "")
+  .replace(/```/g, "")
+  .replace(/\\n/g, "\n")
+  .replace(/\r/g, "")
+  .replace(/^\s*{\s*"/, '{"')  // Ensure it starts correctly
+  .replace(/"}\s*$/, '"}');    // Ensure it ends correctly
+
+// 3. Try parsing normally
+try {
+  const parsed = JSON.parse(cleaned);
+
+  return [{
+    json: {
+      success: true,
+      data: parsed
+    }
+  }];
+} catch (e1) {}
+
+
+// 4. Secondary attempt: extract JSON inside the text using regex
+try {
+  const match = cleaned.match(/{[\s\S]*}/);
+  if (match) {
+    const parsed = JSON.parse(match[0]);
+    return [{
+      json: {
+        success: true,
+        data: parsed,
+        note: "Parsed using JSON extraction fallback"
+      }
+    }];
+  }
+} catch (e2) {}
+
+
+// 5. If all fails, return error + raw
+return [{
+  json: {
+    success: false,
+    error: "Failed to parse response as JSON",
+    raw: raw
+  }
+}];
